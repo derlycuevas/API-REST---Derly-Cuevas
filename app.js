@@ -20,6 +20,19 @@ app.use((req, res, next) => {
     next();
 });
 
+//Ruta Raiz
+app.get("/", (req, res) => {
+    res.status(200).json({
+        exito: true,
+        codigo: 200,
+        datos: {
+            mensaje: "Servidor funcionando",
+            descripcion: "API REST con Node.js y Express"
+        }
+    });
+});
+
+
 //Rutas
 const usuariosRoutes = require('./routes');
 app.use('/usuarios', usuariosRoutes);
